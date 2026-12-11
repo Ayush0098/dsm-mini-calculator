@@ -1,0 +1,71 @@
+8-BIT NAND CALCULATOR - FEATURES
+Final chip: FINAL
+Project: DSM-Calc-v18(2), built only from NAND gates in Digital Logic Sim
+
+WHAT IT DOES
+It adds, subtracts, multiplies and divides two 8-bit numbers (0 to 255) and shows the answer in
+decimal. Everything finishes in one clock press.
+
+HOW TO USE IT
+1. Press RESET.
+2. Set A and B. Pick the operation with S1 S0: 00 add, 01 subtract, 10 multiply, 11 divide.
+3. Press CLK once. DONE lights and the answer appears.
+If you change A, B or S after that, DONE turns off and the answer clears. Press CLK to get the new one.
+Display: result (5 digits), remainder (3 digits), a Sign light that shows "-" for a negative
+answer, a clock count, and the DONE and ERROR lights.
+
+HOW IT WORKS
+All four calculators (add/subtract, multiply, divide) work at the same time on A and B. The select
+bits S1 S0 only decide which answer is let through to the display. A small control block copies A, B
+and S when CLK is pressed and compares them with the live inputs; if they match, DONE is on. The
+binary answer is then turned into decimal digits and shown.
+
+1. METHOD FOR EACH OPERATION
+
+Addition - Ripple-Carry Adder: 8 full adders in a row, each passing its carry to the next. The last
+carry is the 9th bit, so 255 + 255 = 510 works.
+
+Subtraction - Two's Complement, using the same Ripple-Carry Adder: add A to the flipped bits of B,
+plus 1. If A is smaller than B there is no carry out, so the Sign light shows "-" and the circuit
+flips the bits and adds 1 to show the positive difference.
+
+Multiplication - Dadda Tree Multiplier: make all 64 bit-products (A bit AND B bit), then add them up
+column by column with full and half adders, squeezing every column down to 2 numbers in 4 steps. One
+14-bit Ripple-Carry Adder finishes it. The result has 16 bits.
+
+Division - Radix-4 Restoring Division (4 stages, ripple-carry subtractors): long division done 2
+bits at a time. Each stage tries taking away B, 2B and 3B from what is left, all at once, and keeps
+the biggest one that does not go below zero. That gives 2 bits of the quotient. What is left at the
+end is the remainder. If B = 0, ERROR lights and the result stays 0.
+
+ALGORITHMS IN ONE LINE
+Add: Ripple-Carry.  Subtract: Two's Complement + Ripple-Carry.  Multiply: Dadda Tree.
+Divide: Radix-4 Restoring.  Decimal display: Double Dabble (shift and add 3).  Operation
+select: AND/OR output multiplexer.  DONE/abort: input latch and compare.
+
+EDGE CASES
+0 + 25 = 25.  5 - 7 = 2 with the Sign light "-".  37 x 0 = 0.
+200 / 7 = 28 remainder 4.  9 / 0 = ERROR, result 0.
+
+2. NUMBERS FOR EACH OPERATION
+Counting rules: the decimal converters, 7-segment displays, sign and clock display are not
+counted. NAND count = the operation's own block + 269 NAND that every operation uses (control,
+operation decode, output select, input inverters, constant). Path = the most NAND gates in a row
+from an input or register to an output or register.
+
+| Operation      | NAND count         | Clock cycles | Max NAND path | Product |
+|----------------|--------------------|--------------|---------------|---------|
+| Addition       | 134 + 269 = 403    | 1            | 44            | 17,732  |
+| Subtraction    | 134 + 269 = 403    | 1            | 44            | 17,732  |
+| Multiplication | 552 + 269 = 821    | 1            | 46            | 37,766  |
+| Division       | 885 + 269 = 1,154  | 1            | 68            | 78,472  |
+
+3. NUMBERS FOR THE WHOLE CIRCUIT
+(same counting rules, all four operations together)
+
+| NAND count | Clock cycles | Max NAND path | Product  |
+|------------|--------------|---------------|----------|
+| 1,840      | 1            | 68            | 125,120  |
+
+Longest path (68): B inverters (2) -> 3B adder (4) -> divider stages 1 to 4 (11 + 13 + 17 + 19 = 60)
+-> output select (2) -> result.

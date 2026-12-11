@@ -1,0 +1,135 @@
+{
+  "DLSVersion": "2.1.6",
+  "Name": "SIGN",
+  "NameLocation": 0,
+  "ChipType": 0,
+  "Size": {
+    "x": 1.6,
+    "y": 0.6
+  },
+  "Colour": {
+    "r": 0.40930361,
+    "g": 0.421257948,
+    "b": 0.7225702,
+    "a": 1
+  },
+  "InputPins":[
+    {
+      "Name":"NEG",
+      "ID":348436338,
+      "Position":{
+        "x":-2.01423,
+        "y":0.01531
+      },
+      "BitCount":1,
+      "Colour":0,
+      "ValueDisplayMode":0
+    }
+  ],
+  "OutputPins":[],
+  "SubChips":[
+    {
+      "Name":"LED",
+      "ID":2021079790,
+      "Label":"",
+      "Position":{
+        "x":2.13577,
+        "y":1.21531
+      },
+      "OutputPinColourInfo":[],
+      "InternalData":[0]
+    },
+    {
+      "Name":"LED",
+      "ID":1772621594,
+      "Label":"",
+      "Position":{
+        "x":2.13577,
+        "y":0.01531
+      },
+      "OutputPinColourInfo":[],
+      "InternalData":[0]
+    },
+    {
+      "Name":"LED",
+      "ID":33661194,
+      "Label":"",
+      "Position":{
+        "x":2.13577,
+        "y":-1.18469
+      },
+      "OutputPinColourInfo":[],
+      "InternalData":[0]
+    }
+  ],
+  "Wires":[
+    {
+      "SourcePinAddress":{
+        "PinID":0,
+        "PinOwnerID":348436338
+      },
+      "TargetPinAddress":{
+        "PinID":0,
+        "PinOwnerID":1772621594
+      },
+      "ConnectionType":0,
+      "ConnectedWireIndex":-1,
+      "ConnectedWireSegmentIndex":-1,
+      "Points":[{"x":0.0,"y":0.0},{"x":0.0,"y":0.0}]
+    },
+    {
+      "SourcePinAddress":{
+        "PinID":0,
+        "PinOwnerID":348436338
+      },
+      "TargetPinAddress":{
+        "PinID":0,
+        "PinOwnerID":2021079790
+      },
+      "ConnectionType":0,
+      "ConnectedWireIndex":-1,
+      "ConnectedWireSegmentIndex":-1,
+      "Points":[{"x":0.0,"y":0.0},{"x":0.0,"y":0.0}]
+    },
+    {
+      "SourcePinAddress":{
+        "PinID":0,
+        "PinOwnerID":348436338
+      },
+      "TargetPinAddress":{
+        "PinID":0,
+        "PinOwnerID":33661194
+      },
+      "ConnectionType":0,
+      "ConnectedWireIndex":-1,
+      "ConnectedWireSegmentIndex":-1,
+      "Points":[{"x":0.0,"y":0.0},{"x":0.0,"y":0.0}]
+    }
+  ],
+  "Displays":[
+    {
+      "SubChipID":2021079790,
+      "Position":{
+        "x":-0.5,
+        "y":0.0
+      },
+      "Scale":1.0
+    },
+    {
+      "SubChipID":1772621594,
+      "Position":{
+        "x":0.0,
+        "y":0.0
+      },
+      "Scale":1.0
+    },
+    {
+      "SubChipID":33661194,
+      "Position":{
+        "x":0.5,
+        "y":0.0
+      },
+      "Scale":1.0
+    }
+  ]
+}
